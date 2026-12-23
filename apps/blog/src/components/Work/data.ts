@@ -1,3 +1,5 @@
+import { chiAppStore, phantomNetworkX } from '../../content/work/companies';
+
 export type ProjectWithImage = {
   name: string;
   href: string;
@@ -23,8 +25,8 @@ export type ProjectWithoutImage = Omit<ProjectWithImage, 'image'>;
 export const CHIProjects: Array<ProjectWithImage> = [
   {
     name: 'CHI App',
-    href: 'https://chi.app/',
-    date: { dateFrom: 'Apr 2025', dateTo: 'Present' },
+    href: chiAppStore,
+    date: { dateFrom: 'Apr 2025', dateTo: '2026' },
     description:
       'A mobile event ticketing platform where users can discover events, purchase tickets, and order food and drinks. Features a seamless cashless experience with QR-based entry and in-app ordering, plus crew management tools for event staff.',
     technologyUsed: ['React Native', 'TypeScript'],
@@ -43,7 +45,7 @@ export const CHIProjects: Array<ProjectWithImage> = [
   {
     name: 'CHI Tickets',
     href: 'https://chi.app/',
-    date: { dateFrom: 'Apr 2025', dateTo: 'Present' },
+    date: { dateFrom: 'Apr 2025', dateTo: '2026' },
     description:
       'The web version of CHI that allows users to browse events and purchase tickets directly from their browser. Provides a streamlined checkout experience for event-goers who prefer web over mobile.',
     technologyUsed: ['React.js', 'TypeScript'],
@@ -62,7 +64,7 @@ export const CHIProjects: Array<ProjectWithImage> = [
   {
     name: 'CHI Backstage',
     href: 'https://chi.app/',
-    date: { dateFrom: 'Apr 2025', dateTo: 'Present' },
+    date: { dateFrom: 'Apr 2025', dateTo: '2026' },
     description:
       'The comprehensive platform for event organizers to create and manage events end-to-end. Features include crew coordination and scheduling, product management for merchandise and concessions, real-time event operations, and detailed analytics to streamline the entire event lifecycle.',
     technologyUsed: ['React.js', 'TypeScript'],
@@ -98,7 +100,7 @@ export const GDISProjects: Array<ProjectWithImage> = [
   },
   {
     name: 'ProCost',
-    href: 'https://gdis.procost.gdis-world.com/',
+    href: '',
     date: { dateFrom: 'Feb 2020', dateTo: 'Nov 2021' },
     description: `Budget management system designed specifically for construction companies.`,
     technologyUsed: ['React', 'Apollo Client', 'GraphQL'],
@@ -238,7 +240,7 @@ export const OtherProjectsWithoutImage = [
   },
   {
     name: 'Phantom Network',
-    href: 'phantom.sh',
+    href: phantomNetworkX,
     date: { dateFrom: 'Apr 2022', dateTo: 'Oct 2022' },
     description: `PXN builds out a network of utilities that will let you thrive within the web3 environment, unified into a single platform. This includes a web- based chat app, grey market, job board, stacking, and more.`,
     technologyUsed: ['Preact', 'Next.js', 'WebSocket', 'TailwindCSS'],

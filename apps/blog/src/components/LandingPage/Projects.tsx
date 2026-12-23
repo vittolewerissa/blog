@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Image from 'next/image';
+import { chiAppStore } from '../../content/work/companies';
 
 const projects = [
   {
@@ -7,7 +8,7 @@ const projects = [
     description:
       'Mobile event ticketing app for discovering events, purchasing tickets, and ordering food and drinks — all cashless with QR-based entry and in-app payments.',
     technologies: ['React Native', 'TypeScript'],
-    demo: 'https://chi.app/',
+    demo: chiAppStore,
     image: '/chi-app.webp',
     status: 'active',
     company: 'CHI',
@@ -68,156 +69,63 @@ const projects = [
   },
 ];
 
-function ProjectCard({
-  project,
-  large,
-}: {
-  project: (typeof projects)[number];
-  large?: boolean;
-}) {
+function Project({ project }: { project: (typeof projects)[number] }) {
   const [imageError, setImageError] = useState(false);
-  const imageSizes = large
-    ? '(min-width: 1024px) 50vw, 100vw'
-    : '(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw';
 
   return (
     <article
-      className={`group relative flex flex-col rounded-2xl overflow-hidden bg-warm-white transition-colors transition-shadow duration-300 ring-1 ring-sand hover:ring-terracotta/20 focus-within:ring-terracotta/30 focus-within:ring-2 ${
-        large
-          ? 'lg:flex-row hover:shadow-md hover:shadow-espresso/5'
-          : 'hover:shadow-sm hover:shadow-espresso/5'
+      className={`border-b border-sand py-8 ${
+        project.featured ? '' : 'sm:flex sm:gap-6'
       }`}
     >
-      {/* Project Image */}
-      <div
-        className={`relative overflow-hidden bg-sand ${
-          large
-            ? 'w-full lg:w-1/2 h-56 lg:h-auto lg:min-h-[24rem]'
-            : 'w-full aspect-[16/10]'
-        }`}
-      >
-        {imageError ? (
-          <div className='w-full h-full bg-sand flex items-center justify-center text-walnut text-sm font-medium'>
-            {project.name}
-          </div>
-        ) : (
+      {!imageError && (
+        <div
+          className={`relative mb-5 aspect-[16/10] overflow-hidden rounded-lg bg-sand ${
+            project.featured ? '' : 'sm:mb-0 sm:w-44 sm:shrink-0 sm:self-start'
+          }`}
+        >
           <Image
             src={project.image}
             alt={`${project.name} preview`}
             layout='fill'
             objectFit='cover'
-            className='transition-transform duration-500 group-hover:scale-[1.02]'
-            sizes={imageSizes}
+            sizes={project.featured ? '600px' : '(min-width: 640px) 176px, 100vw'}
             onError={() => setImageError(true)}
           />
-        )}
-
-        <div className='absolute inset-0 bg-gradient-to-t from-espresso/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100' />
-      </div>
-
-      {/* Project Info */}
-      <div
-        className={`flex-1 flex flex-col ${
-          large ? 'p-5 sm:p-6 lg:p-10' : 'p-4 sm:p-5'
-        }`}
-      >
-        <div className='flex items-start justify-between mb-1.5 sm:mb-2 gap-3'>
-          <h3
-            className={`font-bold font-display text-espresso text-balance group-hover:text-terracotta transition-colors ${
-              large ? 'text-[26px] lg:text-[32px]' : 'text-[19px]'
-            }`}
-          >
-            {project.name}
-          </h3>
-          <span className='text-[11px] font-mono text-walnut/70 uppercase tracking-[0.12em] shrink-0'>
-            {project.company}
+        </div>
+      )}
+      <div>
+        <div className='flex flex-wrap items-baseline justify-between gap-x-4'>
+          <h2 className='font-display text-xl font-medium'>{project.name}</h2>
+          <span className='text-sm text-walnut'>
+            {project.company} · {project.status}
           </span>
         </div>
-
-        <p
-          className={`leading-relaxed ${
-            large
-              ? 'text-walnut text-base leading-[1.7] mb-5 sm:mb-6'
-              : 'text-walnut/90 text-[15px] line-clamp-3 mb-3 sm:mb-4'
-          }`}
-        >
-          {project.description}
-        </p>
-
-        <div className='mt-auto'>
-          {project.technologies.length > 0 && (
-            <div className='flex flex-wrap gap-1.5 mb-2.5 sm:mb-3 mt-1'>
-              {project.technologies.slice(0, large ? 5 : 4).map((tech) => (
-                <span
-                  key={tech}
-                  className='px-2 py-0.5 text-[12px] font-mono font-medium text-walnut bg-warm-white rounded border border-sand/80'
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+        <p className='mt-2 leading-relaxed'>{project.description}</p>
+        <div className='mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-walnut'>
+          <span className='mr-auto'>{project.technologies.join(' · ')}</span>
+          {project.publication && (
+            <a
+              href={project.publication}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='text-link'
+              aria-label={`Read article about ${project.name}`}
+            >
+              Read
+            </a>
           )}
-
-          <div className='pt-2.5 sm:pt-3 border-t border-sand/60'>
-            <div className='flex items-center justify-between gap-3'>
-              <span className='text-[11px] font-mono text-walnut/70 uppercase tracking-[0.12em] shrink-0'>
-                {project.status}
-              </span>
-
-              <div className='flex items-center gap-2'>
-                {project.publication && (
-                  <a
-                    href={project.publication}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='inline-flex min-h-11 items-center gap-1.5 px-3 py-1 text-[12px] font-medium text-walnut bg-cream rounded-md border border-sand hover:border-terracotta/30 hover:text-terracotta transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-warm-white'
-                    aria-label={`Read article about ${project.name}`}
-                  >
-                    <svg
-                      className='w-3 h-3'
-                      fill='none'
-                      stroke='currentColor'
-                      viewBox='0 0 24 24'
-                      aria-hidden='true'
-                    >
-                      <path
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                        strokeWidth={2}
-                        d='M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z'
-                      />
-                    </svg>
-                    Read
-                  </a>
-                )}
-                {project.demo && (
-                  <a
-                    href={project.demo}
-                    target='_blank'
-                    rel='noopener noreferrer'
-                    className='inline-flex min-h-11 items-center gap-1.5 px-3 py-1 text-[12px] font-medium text-walnut bg-cream rounded-md border border-sand hover:border-terracotta/30 hover:text-terracotta transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 focus-visible:ring-offset-warm-white'
-                    aria-label={`Visit ${project.name} website`}
-                  >
-                    Visit
-                    <svg
-                      className='w-3 h-3'
-                      fill='none'
-                      stroke='currentColor'
-                      viewBox='0 0 24 24'
-                      aria-hidden='true'
-                    >
-                      <path
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                        strokeWidth={2}
-                        d='M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14'
-                      />
-                    </svg>
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
+          {project.demo && (
+            <a
+              href={project.demo}
+              target='_blank'
+              rel='noopener noreferrer'
+              className='text-link'
+              aria-label={`Visit ${project.name} website`}
+            >
+              Visit <span aria-hidden='true'>↗</span>
+            </a>
+          )}
         </div>
       </div>
     </article>
@@ -225,47 +133,11 @@ function ProjectCard({
 }
 
 export default function Projects() {
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
-
   return (
-    <section id='projects' className='relative' aria-labelledby='featured-projects-title'>
-      {/* Section divider */}
-      <div className='max-w-lg mx-auto lg:max-w-5xl px-4 sm:px-8'>
-        <div className='border-t border-sand' />
-      </div>
-
-      <div className='py-14 sm:py-20 lg:py-28 px-4 sm:px-8'>
-        <div className='relative max-w-lg mx-auto lg:max-w-5xl'>
-          <div className='mb-8 sm:mb-10 lg:mb-12'>
-            <h2
-              id='featured-projects-title'
-              className='text-3xl sm:text-4xl lg:text-5xl tracking-tight font-normal font-display text-espresso text-balance'
-            >
-              Featured Projects
-            </h2>
-          </div>
-
-          {/* Featured projects — larger, side-by-side layout */}
-          <div className='grid gap-6 sm:gap-8 mb-10 sm:mb-12'>
-            {featured.map((project) => (
-              <ProjectCard key={project.name} project={project} large />
-            ))}
-          </div>
-
-          {/* Remaining projects — smaller grid */}
-          <div className='mb-4 sm:mb-5'>
-            <h3 className='text-xl sm:text-2xl font-display text-espresso'>
-              More Projects
-            </h3>
-          </div>
-          <div className='grid gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-2'>
-            {rest.map((project) => (
-              <ProjectCard key={project.name} project={project} />
-            ))}
-          </div>
-        </div>
-      </div>
+    <section id='projects' aria-label='Selected projects'>
+      {projects.map((project) => (
+        <Project key={project.name} project={project} />
+      ))}
     </section>
   );
 }

@@ -25,6 +25,8 @@ export type Company = {
   period: string;
   description: string;
   role?: string;
+  website?: string;
+  technologies?: string[];
 };
 
 /**

@@ -1,17 +1,30 @@
-import { Company } from '../../utils/workContent';
+import type { Company } from '../../utils/workContent';
 
-// Company metadata mapping
+export const chiAppStore = 'https://apps.apple.com/app/id6759359337';
+export const phantomNetworkX = 'https://x.com/projectPXN';
+
 export const companyMetadata: Record<string, Omit<Company, 'id'>> = {
   chi: {
+    website: chiAppStore,
+    technologies: [
+      'React',
+      'React Native',
+      'TypeScript',
+      'Node.js',
+      'NestJS',
+      'Prisma',
+    ],
     name: 'CHI',
     displayName: 'CHI',
     logo: '/chi-logo.webp',
-    period: 'SEP 2025 — PRESENT',
+    period: 'SEP 2025 — 2026',
     description:
       'CHI is a Seed-funded (€1.6M raised) AI-powered event management platform for cashless payments, ticketing, and operational intelligence across 3 web apps and 2 mobile apps.',
-    role: `As a Senior Front End Engineer, I am primarily responsible for the architecture and stability of the mobile suite, while also contributing to web and backend initiatives.`,
+    role: `As a Senior Front End Engineer, I was primarily responsible for the architecture and stability of the mobile suite, while also contributing to web and backend initiatives.`,
   },
   tiptip: {
+    website: 'https://tiptip.id/',
+    technologies: ['Next.js', 'TypeScript'],
     name: 'TipTip',
     displayName: 'TipTip',
     logo: '/tiptip-logo.webp',
@@ -20,6 +33,8 @@ export const companyMetadata: Record<string, Omit<Company, 'id'>> = {
     role: `Joining the engineering team during the company's first year, I served as a Senior Front End Engineer on the Event Team, where I worked on the development of the platform's consumer-facing ticketing interfaces and internal event management dashboards.`,
   },
   'phantom-network': {
+    website: phantomNetworkX,
+    technologies: ['Next.js', 'TypeScript'],
     name: 'Phantom Network',
     displayName: 'Phantom Network',
     logo: '/pxn-logo.webp',
@@ -29,6 +44,8 @@ export const companyMetadata: Record<string, Omit<Company, 'id'>> = {
     role: `As a Front End Engineer, I played a pivotal role in the platform's global launch, developing a Discord-style chat MVP and two core modules essential for stability during high-traffic windows. Collaborating within a distributed 10-member engineering team.`,
   },
   kodefox: {
+    website: 'https://kodefox.com/',
+    technologies: ['React.js', 'React Native', 'Node.js'],
     name: 'KodeFox',
     displayName: 'KodeFox',
     logo: '/kodefox-logo.webp',
@@ -38,6 +55,8 @@ export const companyMetadata: Record<string, Omit<Company, 'id'>> = {
     role: 'Delivered 4 client apps for enterprise clients including Prudential, Sinarmas, and Sampoerna. I built web and mobile front-ends and mentored 50+ developers through hands-on front-end workshops.',
   },
   gdis: {
+    website: 'https://www.gdis-world.com/',
+    technologies: ['React.js', 'TypeScript', 'GraphQL', 'Apollo'],
     name: 'GDIS',
     displayName: 'GDIS',
     logo: '/gdis-logo.webp',
