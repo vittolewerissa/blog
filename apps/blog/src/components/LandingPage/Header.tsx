@@ -4,14 +4,14 @@ export default function Header() {
       <h1 className='page-title'>Vitto Lewerissa</h1>
       <div className='intro space-y-4'>
         <p>
-          I’m a full-stack engineer building web and mobile apps. Since 2016,
-          I’ve worked on fintech products, construction software, and event
-          ticketing platforms.
+          I’m a software engineer with a decade of experience building web
+          and mobile apps. My work ranges from internal business tools to
+          platforms used by millions of people.
         </p>
         <p>
-          Today, I own the products I build end to end. I’m responsible for
-          the frontend and backend, how they’re deployed, and the cloud
-          infrastructure they run on.
+          These days, I take end-to-end ownership of the products I build,
+          from frontend and backend development to deployment and cloud
+          infrastructure.
         </p>
       </div>
     </header>
