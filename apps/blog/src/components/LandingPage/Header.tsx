@@ -4,14 +4,15 @@ export default function Header() {
       <h1 className='page-title'>Vitto Lewerissa</h1>
       <div className='intro space-y-4'>
         <p>
-          I’m a software engineer with a decade of experience building web
-          and mobile apps. My work ranges from internal business tools to
-          large-scale consumer platforms.
+          I’m a software engineer. I’ve been building software for the past
+          10 years or so. Some of my projects were early MVPs for high-growth
+          startups, some were internal tools for large enterprises, and others
+          were consumer platforms with much larger audiences.
         </p>
         <p>
-          These days, I take end-to-end ownership of the products I build,
-          from frontend and backend development to deployment and cloud
-          infrastructure.
+          Today, I do a bit of everything. I work on the frontend and backend,
+          do all sorts of testing and verification, and manage infrastructure
+          and deployments. Well, nowadays, we can all just do things.
         </p>
       </div>
     </header>
