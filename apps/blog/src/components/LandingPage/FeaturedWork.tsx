@@ -4,25 +4,25 @@ const workExperience = [
   {
     id: 'chi',
     period: '2025 — 2026',
-    title: 'Senior Full Stack Engineer',
+    title: 'Software Engineer',
     company: 'CHI',
   },
   {
     id: 'tiptip',
     period: '2022 — 2025',
-    title: 'Senior Front End Engineer',
+    title: 'Frontend Engineer',
     company: 'TipTip',
   },
   {
     id: 'phantom-network',
     period: '2022',
-    title: 'Senior Front End Engineer',
+    title: 'Frontend Engineer',
     company: 'Phantom Network',
   },
   {
     id: 'gdis',
     period: '2019 — 2022',
-    title: 'Lead Front End Engineer',
+    title: 'Frontend Engineer',
     company: 'GDIS',
   },
   {
