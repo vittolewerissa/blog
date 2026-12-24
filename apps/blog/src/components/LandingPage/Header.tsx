@@ -6,7 +6,7 @@ export default function Header() {
         <p>
           I’m a software engineer with a decade of experience building web
           and mobile apps. My work ranges from internal business tools to
-          platforms used by millions of people.
+          large-scale consumer platforms.
         </p>
         <p>
           These days, I take end-to-end ownership of the products I build,
